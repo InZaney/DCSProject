@@ -26,6 +26,12 @@ public class Comment
     public DateTime DatePosted { get; set; }
 
     /// <summary>
+    /// When the comment was last edited (UTC). Empty if it has never been edited
+    /// </summary>
+    [DataType(DataType.DateTime)]
+    public DateTime? DateEdited { get; set; }
+
+    /// <summary>
     /// Id for the post the comment was left on
     /// </summary>
     public int BlogPostId { get; set; }
