@@ -22,21 +22,19 @@ public class SteamService
         _cache = cache;
     }
 
-    public async Task<GameInfo> GetGameAsync(GameEntry entry)
+    // Asks Steam about the game and writes the answer onto the GameInfo that was passed in.
+    // Returns True if Steam answered, returns False if it did not and the game is left exactly how it was
+    public async Task<bool> ApplySteamDataAsync(GameInfo game)
     {
-        // Hard-coded information and backup if steam is down
-        GameInfo game = entry.CreateDefaults();
-        game.GameName = entry.GameName;
-
         // Make request to steam
-        SteamAppData? steam = await GetSteamDataAsync(entry.SteamAppId);
+        SteamAppData? steam = await GetSteamDataAsync(game.SteamAppId);
 
         // If reply received from steam, overwrite hard-coded data
         if (steam != null)
         {
-            game.Title = steam.Name ?? game.Title;
+            game.Title = Limit(steam.Name ?? game.Title, 100);
             game.Description = steam.ShortDescription ?? game.Description;
-            game.Developer = steam.Developers?.FirstOrDefault() ?? game.Developer;
+            game.Developer = Limit(steam.Developers?.FirstOrDefault() ?? game.Developer, 75);
             game.HeaderImageUrl = steam.HeaderImage ?? game.HeaderImageUrl;
 
             // Transition steam date from text to dateonly
@@ -74,7 +72,7 @@ public class SteamService
                                                           .ToList();
                 if (playerTags.Count > 0)
                 {
-                    game.PlayerCount = string.Join(", ", playerTags);
+                    game.PlayerCount = Limit(string.Join(", ", playerTags), 200);
                 }
             }
 
@@ -85,7 +83,9 @@ public class SteamService
                 game.SystemRequirements = requirements;
             }
         }
-        return game;
+
+        
+        return steam != null;
     }
 
     // Pulls the games details from Steam or cache if recently asked. Returns null if no answer
@@ -149,5 +149,11 @@ public class SteamService
             }
         }
         return lines;
+    }
+
+    // Cuts text down so it never overuns and crashes the project
+    private static string Limit(string text, int maxLength)
+    {
+        return text.Length <= maxLength ? text : text.Substring(0, maxLength);
     }
 }

@@ -1,0 +1,117 @@
+﻿@using System.Security.Claims
+@model BlogPost
+@{
+	ViewData["Title"] = Model.Title;
+
+	// Who is looking at the page. Used to decide which buttons to show
+	string? currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+	bool isAdmin = User.IsInRole("Admin");
+}
+
+<a asp-controller="Blog" asp-action="Index">&larr; All Posts</a>
+
+<article class="card my-3">
+	<div class="card-body">
+		<h1 class="h3 card-title">@Model.Title</h1>
+
+		<h2 class="h6 card-subtitle mb-2 text-muted">
+			<time class="local-time" datetime="@Model.DatePosted.ToString("yyyy-MM-ddTHH:mm:ss")Z">@Model.DatePosted.ToString("MMMM d, yyyy h:mm tt") UTC</time>
+			by @Model.Author
+		</h2>
+
+		<!--pre-line keeps the line breaks. Razor encodes the text so it can never add HTML to the page-->
+		<p class="card-text" style="white-space: pre-line;">@Model.BlogContent</p>
+	</div>
+</article>
+
+<!--The id lets the page jump straight to the comments after a comment is posted, edited or deleted-->
+<section id="comments">
+	<h2 class="h4">Comments (@Model.Comments.Count)</h2>
+
+	<!--Messages set by the controller (TempData lasts for one page load)-->
+	@if (TempData["CommentMessage"] != null)
+	{
+		<div class="alert alert-success">@TempData["CommentMessage"]</div>
+	}
+	@if (TempData["CommentError"] != null)
+	{
+		<div class="alert alert-danger">@TempData["CommentError"]</div>
+	}
+
+	<!--Only signed-in users can write a comment. Everyone else is asked to log in-->
+	@if (User.Identity?.IsAuthenticated == true)
+	{
+		<!--The tag helper adds the anti-forgery token to the form automatically-->
+		<form asp-controller="Comments" asp-action="Create" method="post" class="mb-4">
+			<!--Which post the comment belongs to-->
+			<input type="hidden" name="BlogPostId" value="@Model.BlogPostId" />
+
+			<div class="mb-2">
+				<label for="newComment" class="form-label">Add a comment</label>
+				<textarea id="newComment" name="Content" class="form-control" rows="3" maxlength="1000" required></textarea>
+			</div>
+
+			<button type="submit" class="btn btn-primary">Post Comment</button>
+		</form>
+	}
+	else
+	{
+		<p>
+			<a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Context.Request.Path">Log in</a>
+			or
+			<a asp-controller="Account" asp-action="Register">register</a>
+			to leave a comment.
+		</p>
+	}
+
+	@if (Model.Comments.Count == 0)
+	{
+		<p class="text-muted">No comments yet.</p>
+	}
+
+	<!--Loop to repeat a block for each comment (oldest first)-->
+	@foreach (Comment comment in Model.Comments)
+	{
+		// True when the signed-in user wrote this comment
+		bool isOwner = comment.UserId == currentUserId;
+
+		<div class="card mb-2">
+			<div class="card-body">
+				<div class="d-flex justify-content-between flex-wrap">
+					<strong>@(comment.User?.DisplayName ?? "Unknown user")</strong>
+					<small class="text-muted">
+						<time class="local-time" datetime="@comment.DatePosted.ToString("yyyy-MM-ddTHH:mm:ss")Z">@comment.DatePosted.ToString("MMMM d, yyyy h:mm tt") UTC</time>
+						@if (comment.DateEdited != null)
+						{
+							<span>(edited)</span>
+						}
+					</small>
+				</div>
+
+				<p class="mb-2 mt-1" style="white-space: pre-line;">@comment.Content</p>
+
+				<div class="d-flex gap-2">
+					<!--Only the writer can edit their own comment-->
+					@if (isOwner)
+					{
+						<a class="btn btn-outline-primary btn-sm" asp-controller="Comments" asp-action="Edit" asp-route-id="@comment.CommentId">Edit</a>
+					}
+
+					<!--The writer can delete their own comment and an Admin can delete anyone's.
+						The confirm text is fixed on purpose: never put typed-in data inside JavaScript-->
+					@if (isOwner || isAdmin)
+					{
+						<form asp-controller="Comments" asp-action="Delete" asp-route-id="@comment.CommentId" method="post"
+							  onsubmit="return confirm('Delete this comment? This cannot be undone.');">
+							<button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+						</form>
+					}
+				</div>
+			</div>
+		</div>
+	}
+</section>
+
+@section Scripts {
+	<partial name="_LocalTimeScript" />
+}

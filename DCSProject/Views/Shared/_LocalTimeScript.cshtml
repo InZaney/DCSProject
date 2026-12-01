@@ -1,0 +1,13 @@
+﻿<script>
+	// Show every <time class="local-time"> in the visitor's own time zone.
+	// The time is stored in UTC. Without JavaScript the UTC time written inside the tag is shown
+	document.querySelectorAll("time.local-time").forEach(function (el) {
+		var value = el.getAttribute("datetime");
+		if (!value) { return; }              // no date value, so leave the UTC text as it is
+
+		var date = new Date(value);
+		if (!isNaN(date)) {
+			el.textContent = date.toLocaleString(undefined, { dateStyle: "long", timeStyle: "short" });
+		}
+	});
+</script>
