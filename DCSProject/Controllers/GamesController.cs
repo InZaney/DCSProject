@@ -2,12 +2,7 @@
 using DCSProject.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Caching.Memory;
 using System.Diagnostics;
-using System.Globalization;
-using System.Net;
-using System.Text.Json;
-using System.Text.RegularExpressions;
 
 namespace DCSProject.Controllers;
 
@@ -22,13 +17,13 @@ public class GamesController : Controller
 
     public async Task<IActionResult> Index()
     {
-        // Pull every game from the database 
+        // Pull every game from the database
         List<GameInfo> games = await _games.GetAllGamesAsync();
 
         // Check to see if there is more than one game present
         if (games.Count == 1)
         {
-            return RedirectToAction(nameof(Details), new {id = games[0].GameName });
+            return RedirectToAction(nameof(Details), new { id = games[0].GameName });
         }
 
         // More than one game so display a list to the user

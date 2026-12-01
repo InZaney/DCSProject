@@ -97,7 +97,6 @@ public class GameService
         }
 
         await _db.SaveChangesAsync();
-
     }
 
     /// <summary>
@@ -112,7 +111,7 @@ public class GameService
             return;
         }
 
-        // Steam failed so we do not want to keep visitors waiting 
+        // Steam failed so we do not want to keep visitors waiting
         string retryKey = "steam-retry-" + game.SteamAppId;
         if (_cache.TryGetValue(retryKey, out _))
         {
@@ -120,14 +119,15 @@ public class GameService
             return;
         }
 
-        // Get an answer from SteamService if Steam answered or not 
+        // Get an answer from SteamService if Steam answered or not
         bool steamAnswered = await _steam.ApplySteamDataAsync(game);
 
         if (steamAnswered)
         {
             game.LastUpdated = DateTime.UtcNow;
             await _db.SaveChangesAsync();
-        } else
+        }
+        else
         {
             _cache.Set(retryKey, true, RetryAfter);
         }
@@ -255,5 +255,4 @@ public class GameService
 
         return true;
     }
-
 }

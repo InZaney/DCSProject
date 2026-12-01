@@ -1,7 +1,6 @@
-﻿using System.Runtime.CompilerServices;
+﻿using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using Microsoft.EntityFrameworkCore;
 
 namespace DCSProject.Models;
 
@@ -63,7 +62,7 @@ public class GameInfo
     /// </summary>
     [DataType(DataType.Currency)]
     [Column(TypeName = "decimal(8, 2)")] // Up to 999,999.99
-    public decimal Price {  get; set; }
+    public decimal Price { get; set; }
 
     /// <summary>
     /// Platform that the game runs on

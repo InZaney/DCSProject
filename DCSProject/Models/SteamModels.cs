@@ -78,7 +78,7 @@ public class SteamReleaseDate
 public class SteamPrice
 {
     [JsonPropertyName("final")]
-    public int Final {  get; set; }
+    public int Final { get; set; }
 }
 
 public class SteamPlatforms
@@ -87,7 +87,7 @@ public class SteamPlatforms
     public bool Windows { get; set; }
 
     [JsonPropertyName("mac")]
-    public bool Mac {  get; set; }
+    public bool Mac { get; set; }
 
     [JsonPropertyName("linux")]
     public bool Linux { get; set; }

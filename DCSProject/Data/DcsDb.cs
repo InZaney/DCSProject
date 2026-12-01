@@ -2,13 +2,11 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using System.Reflection.Emit;
-using System.Xml.Linq;
 
 namespace DCSProject.Data;
 
 /// <summary>
-/// Inherits IdentityDbContext to give us the users, Roles, and related login tables 
+/// Inherits IdentityDbContext to give us the users, Roles, and related login tables
 /// </summary>
 public class DcsDb : IdentityDbContext<ApplicationUser>
 {

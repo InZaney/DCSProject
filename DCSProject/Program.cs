@@ -1,4 +1,3 @@
-using DCSProject.Controllers;
 using DCSProject.Data;
 using DCSProject.Models;
 using DCSProject.Services;
@@ -13,7 +12,7 @@ builder.Services.AddControllersWithViews();
 // Lets the site remember data for a while (used to cache the Steam response)
 builder.Services.AddMemoryCache();
 
-// Register the GameService 
+// Register the GameService
 builder.Services.AddScoped<GameService>();
 
 // Lets SteamService receive an HttpClient so it can call the Steam API
@@ -111,6 +110,5 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
-
 
 app.Run();
