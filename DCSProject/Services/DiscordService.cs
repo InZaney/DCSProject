@@ -18,7 +18,7 @@ public class DiscordService
         _http = http;
         _logger = logger;
 
-        // Both values come from User Secrets to keep from ever being commited
+        // Both values come from User Secrets to keep from ever being committed
         string? token = config["Discord:BotToken"];
         _channelId = config["Discord:ChannelId"];
 

@@ -1,7 +1,7 @@
 ﻿namespace DCSProject.Models;
 
 /// <summary>
-/// Representative of one game in the studios catalog. Used to create catalog entrys
+/// Representative of one game in the studios catalog. Used to create catalog entries
 /// </summary>
 public class GameEntry
 {
@@ -16,7 +16,7 @@ public class GameEntry
     public required string SteamAppId { get; set; }
 
     /// <summary>
-    /// Builds the information we type in for each game as a safety net incase Steam is down or unresponsive
+    /// Builds the information we type in for each game as a safety net in case Steam is down or unresponsive
     /// </summary>
     public required Func<GameInfo> CreateDefaults { get; set; }
 }
