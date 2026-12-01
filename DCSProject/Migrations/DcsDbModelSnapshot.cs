@@ -16,7 +16,7 @@ partial class DcsDbModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261119180920_InitialCreate";
+    public override string LastMigrationId => "20261130221800_AddCommentReplies";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -151,6 +151,12 @@ partial class DcsDbModelSnapshot : ModelSnapshot
                     .HasMaxLength(1000)
                     .HasColumnType("nvarchar(1000)");
 
+                b.Property<bool>("IsHidden")
+                    .HasColumnType("bit");
+
+                b.Property<int?>("ParentCommentId")
+                    .HasColumnType("int");
+
                 b.Property<DateTime>("DatePosted")
                     .HasColumnType("datetime2");
 
@@ -161,6 +167,8 @@ partial class DcsDbModelSnapshot : ModelSnapshot
                 b.HasKey("CommentId");
 
                 b.HasIndex("BlogPostId");
+
+                b.HasIndex("ParentCommentId");
 
                 b.HasIndex("UserId");
 
@@ -405,7 +413,16 @@ partial class DcsDbModelSnapshot : ModelSnapshot
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
+                b.HasOne("DCSProject.Models.Comment", "ParentComment")
+                    .WithMany("Replies")
+                    .HasForeignKey("ParentCommentId")
+                    .OnDelete(DeleteBehavior.Restrict);
+
                 b.Navigation("BlogPost");
+
+                b.Navigation("ParentComment");
+
+                b.Navigation("Replies");
 
                 b.Navigation("User");
             });

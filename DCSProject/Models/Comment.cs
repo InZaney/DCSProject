@@ -20,6 +20,20 @@ public class Comment
     public required string Content { get; set; }
 
     /// <summary>
+    /// Whether the comment is hidden from public view by an admin
+    /// </summary>
+    public bool IsHidden { get; set; }
+
+    /// <summary>
+    /// Optional parent comment when this comment is a reply
+    /// </summary>
+    public int? ParentCommentId { get; set; }
+
+    public Comment? ParentComment { get; set; }
+
+    public List<Comment> Replies { get; set; } = new();
+
+    /// <summary>
     /// When the comment was posted
     /// </summary>
     [DataType(DataType.DateTime)]

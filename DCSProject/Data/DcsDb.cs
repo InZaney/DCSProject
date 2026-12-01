@@ -54,5 +54,11 @@ public class DcsDb : IdentityDbContext<ApplicationUser>
                 ConcurrencyStamp = "a1b2c3d4-1002-4000-8000-000000000002"
             }
         );
+
+        modelBuilder.Entity<Comment>()
+            .HasOne(comment => comment.ParentComment)
+            .WithMany(comment => comment.Replies)
+            .HasForeignKey(comment => comment.ParentCommentId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

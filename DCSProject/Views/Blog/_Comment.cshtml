@@ -1,0 +1,62 @@
+@model Comment
+@{
+	bool isAdmin = User.IsInRole("Admin");
+	bool isAuthenticated = User.Identity?.IsAuthenticated == true;
+}
+
+@if (isAdmin || !Model.IsHidden)
+{
+	<div class="border-top py-3">
+		<div class="d-flex justify-content-between align-items-start gap-3">
+			<div>
+				<strong>@(string.IsNullOrWhiteSpace(Model.User?.DisplayName) ? "User" : Model.User.DisplayName)</strong>
+				<span class="text-muted">@Model.DatePosted.ToString("g")</span>
+				@if (Model.IsHidden)
+				{
+					<span class="badge text-bg-warning">Hidden from public</span>
+				}
+				<p class="mb-0 mt-1">@Model.Content</p>
+			</div>
+			@if (isAdmin)
+			{
+				<div class="d-flex gap-2">
+					<form asp-action="SetCommentHidden" method="post">
+						<input type="hidden" name="commentId" value="@Model.CommentId" />
+						<input type="hidden" name="isHidden" value="@(!Model.IsHidden)" />
+						<button type="submit" class="btn btn-sm btn-outline-secondary">
+							@(Model.IsHidden ? "Restore" : "Hide")
+						</button>
+					</form>
+					<form asp-action="DeleteComment" method="post">
+						<input type="hidden" name="commentId" value="@Model.CommentId" />
+						<button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+					</form>
+				</div>
+			}
+		</div>
+
+		@if (isAuthenticated)
+		{
+			<details class="mt-2">
+				<summary class="btn btn-link p-0">Reply</summary>
+				<form asp-action="AddComment" method="post" class="mt-2">
+					<input type="hidden" name="blogPostId" value="@Model.BlogPostId" />
+					<input type="hidden" name="parentCommentId" value="@Model.CommentId" />
+					<label for="reply-@Model.CommentId" class="form-label">Your reply</label>
+					<textarea id="reply-@Model.CommentId" name="content" class="form-control" rows="2" maxlength="1000" required></textarea>
+					<button type="submit" class="btn btn-primary btn-sm mt-2">Post reply</button>
+				</form>
+			</details>
+		}
+
+		@if (Model.Replies.Count > 0)
+		{
+			<ul class="list-unstyled ms-4 mb-0">
+				@foreach (Comment reply in Model.Replies.OrderBy(comment => comment.DatePosted))
+				{
+					<li><partial name="_Comment" model="reply" /></li>
+				}
+			</ul>
+		}
+	</div>
+}
