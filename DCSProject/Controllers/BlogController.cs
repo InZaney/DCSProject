@@ -21,4 +21,18 @@ public class BlogController : Controller
         // Send the list to the view
         return View(posts);
     }
+
+    // Shows one post with its comments
+    public async Task<IActionResult> Details(int id)
+    {
+        BlogPost? post = await _blog.GetPostAsync(id);
+
+        // If no post match is found, display an error to the user
+        if (post == null)
+        {
+            return NotFound();
+        }
+
+        return View(post);
+    }
 }

@@ -18,7 +18,7 @@ public class BlogService
     private readonly ILogger<BlogService> _logger;
 
     // How long to wait between checks of the Discord channel
-    private static readonly TimeSpan RefreshAfter = TimeSpan.FromMinutes(1);
+    private static readonly TimeSpan RefreshAfter = TimeSpan.FromMinutes(5);
 
     // If Discord fails, wait this long before trying again
     private static readonly TimeSpan RetryAfter = TimeSpan.FromMinutes(1);
@@ -47,9 +47,22 @@ public class BlogService
 
         return await _db.BlogPosts
             .AsNoTracking()
+            .Include(p => p.Comments)   // loaded so the list can show how many comments each post has
             .OrderByDescending(p => p.DatePosted)
             .ThenByDescending(p => p.BlogPostId)
             .ToListAsync();
+    }
+
+    /// <summary>
+    /// One blog post with its comments (oldest first) and the name of each commenter. Returns null if there is no such post
+    /// </summary>
+    public async Task<BlogPost?> GetPostAsync(int id)
+    {
+        return await _db.BlogPosts
+            .AsNoTracking()
+            .Include(p => p.Comments.OrderBy(c => c.DatePosted))
+            .ThenInclude(c => c.User)
+            .FirstOrDefaultAsync(p => p.BlogPostId == id);
     }
 
     // Runs a sync only if we have not checked Discord recently
@@ -148,6 +161,8 @@ public class BlogService
                 existing.Title = post.Title;
                 existing.BlogContent = post.Body;
                 existing.Author = post.Author;
+
+                // The send time never changes when a message is edited, so this also fixes posts saved with the old date-only value
                 existing.DatePosted = post.Date;
             }
             else
@@ -235,7 +250,7 @@ public class BlogService
             author = author.Substring(0, 50);
         }
 
-        // The post date is the day the message was sent (UTC)
+        // The exact time the message was sent, in UTC
         DateTime date = message.Timestamp.UtcDateTime;
 
         return new ParsedPost(title, body, author, date);

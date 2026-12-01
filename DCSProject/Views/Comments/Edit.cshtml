@@ -1,5 +1,45 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model List<BlogPost>
 @{
+	ViewData["Title"] = "Blog";
+}
+
+@if (Model.Count == 0)
+{
+	<p>No posts yet. Check back soon!</p>
+}
+
+@foreach (BlogPost post in Model)
+{
+	<article class="card mb-3">
+		<div class="card-body">
+			<h2 class="h4 card-title">
+				<a asp-controller="Blog" asp-action="Details" asp-route-id="@post.BlogPostId" class="text-decoration-none">@post.Title</a>
+			</h2>
+
+			<h3 class="h6 card-subtitle mb-2 text-muted">
+				<!--The time is stored in UTC. The script at the bottom of the page replaces the text with the visitor's own time zone.
+					Without JavaScript the UTC time is shown as is-->
+				<time class="local-time" datetime="@post.DatePosted.ToString("yyyy-MM-ddTHH:mm:ss")Z">@post.DatePosted.ToString("MMMM d, yyyy h:mm tt") UTC</time>
+				by @post.Author
+			</h3>
+
+			<!--pre-line keeps the line breaks that were typed in Discord-->
+			<p class="card-text" style="white-space: pre-line;">@post.BlogContent</p>
+
+			<!--Goes to the post page where the comments are-->
+			<a asp-controller="Blog" asp-action="Details" asp-route-id="@post.BlogPostId" asp-fragment="comments">Comments (@post.Comments.Count)</a>
+		</div>
+	</article>
+}
+
+@section Scripts {
+	<script>
+		// Show every post time in the visitor's own time zone
+		document.querySelectorAll("time.local-time").forEach(function (el) {
+			var date = new Date(el.getAttribute("datetime"));
+			if (!isNaN(date)) {
+				el.textContent = date.toLocaleString(undefined, { dateStyle: "long", timeStyle: "short" });
+			}
+		});
+	</script>
 }
