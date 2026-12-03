@@ -6,7 +6,7 @@ namespace DCSProject.Models;
 // Fields we do not list are ignored.
 
 /// <summary>
-/// Singular message recieved from the Discord channel
+/// Singular message received from the Discord channel
 /// </summary>
 public class DiscordMessage
 {
@@ -39,7 +39,7 @@ public class DiscordMessage
 }
 
 /// <summary>
-/// Diplay name of the person or bot who wrote the Discord message
+/// Display name of the person or bot who wrote the Discord message
 /// </summary>
 public class DiscordAuthor
 {

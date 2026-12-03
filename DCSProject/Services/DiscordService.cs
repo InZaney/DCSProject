@@ -1,5 +1,5 @@
-﻿using System.Net.Http.Headers;
-using DCSProject.Models;
+﻿using DCSProject.Models;
+using System.Net.Http.Headers;
 
 namespace DCSProject.Services;
 
@@ -18,7 +18,7 @@ public class DiscordService
         _http = http;
         _logger = logger;
 
-        // Both values come from User Secrets to keep from ever being commited
+        // Both values come from User Secrets to keep from ever being committed
         string? token = config["Discord:BotToken"];
         _channelId = config["Discord:ChannelId"];
 
@@ -56,7 +56,8 @@ public class DiscordService
             }
 
             return await response.Content.ReadFromJsonAsync<List<DiscordMessage>>();
-        } catch (Exception ex) when (ex is HttpRequestException || ex is System.Text.Json.JsonException || ex is TaskCanceledException)
+        }
+        catch (Exception ex) when (ex is HttpRequestException || ex is System.Text.Json.JsonException || ex is TaskCanceledException)
         {
             // Discord was down, slow or sent something odd. The saved post will keep working
             _logger.LogWarning(ex, "Could not read messages from Discord");

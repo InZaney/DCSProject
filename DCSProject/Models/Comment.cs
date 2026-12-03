@@ -37,7 +37,7 @@ public class Comment
     public int BlogPostId { get; set; }
 
     /// <summary>
-    /// The post the comment belongs to 
+    /// The post the comment belongs to
     /// </summary>
     public BlogPost? BlogPost { get; set; }
 

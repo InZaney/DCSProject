@@ -11,6 +11,7 @@ public class AccountController : Controller
 {
     // UserManager creates and finds users. SignInManager checks passwords and handles the login cookie
     private readonly UserManager<ApplicationUser> _userManager;
+
     private readonly SignInManager<ApplicationUser> _signInManager;
 
     public AccountController(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager)

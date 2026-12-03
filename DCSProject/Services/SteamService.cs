@@ -1,5 +1,4 @@
 ﻿using DCSProject.Models;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
 using System.Globalization;
 using System.Net;
@@ -84,7 +83,6 @@ public class SteamService
             }
         }
 
-        
         return steam != null;
     }
 

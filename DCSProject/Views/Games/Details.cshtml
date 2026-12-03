@@ -4,7 +4,7 @@
 }
 
 <!--Link that returns the user back to the games list. Only appears if there is more than one game in the catalog-->
-<!--&larr creates a left arrrow character-->
+<!--&larr creates a left arrow character-->
 @if (ViewBag.MoreThanOneGame == true)
 {
 	<a asp-controller="Games" asp-action="Index">&larr; All Games</a>
@@ -44,7 +44,7 @@
 		 alt="@Model.Title artwork"
 		 class="img-fluid my-3" />
 
-	<a href="@Model.SteamUrl" target="_blank" class="btn btn-primary btn-lg">View on Steam</a> 
+	<a href="@Model.SteamUrl" target="_blank" class="btn btn-primary btn-lg">View on Steam</a>
 </div>
 
 <!--About the Game-->
@@ -71,7 +71,6 @@
 	}
 </ul>
 *@
-
 
 <!--System Requirements-->
 <h2>Minimum System Requirements</h2>

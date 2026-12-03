@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace DCSProject.Models;
 
-// These clases are built to match the JSON that steam returns from the request.
+// These classes are built to match the JSON that steam returns from the request.
 // Only listing the fields utilized on the site and ignoring all others
 
 public class SteamAppResponse
@@ -22,7 +22,7 @@ public class SteamAppResponse
 }
 
 /// <summary>
-/// Game Details recieved from steam
+/// Game Details received from steam
 /// </summary>
 public class SteamAppData
 {
@@ -78,7 +78,7 @@ public class SteamReleaseDate
 public class SteamPrice
 {
     [JsonPropertyName("final")]
-    public int Final {  get; set; }
+    public int Final { get; set; }
 }
 
 public class SteamPlatforms
@@ -87,7 +87,7 @@ public class SteamPlatforms
     public bool Windows { get; set; }
 
     [JsonPropertyName("mac")]
-    public bool Mac {  get; set; }
+    public bool Mac { get; set; }
 
     [JsonPropertyName("linux")]
     public bool Linux { get; set; }

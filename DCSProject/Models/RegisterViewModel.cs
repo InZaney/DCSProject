@@ -1,5 +1,4 @@
-﻿using System.ComponentModel;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace DCSProject.Models;
 
@@ -28,7 +27,7 @@ public class RegisterViewModel
     /// Identity saves only a hashed version
     /// </summary>
     [Required(ErrorMessage = " Enter a password")]
-    [StringLength(100, MinimumLength = 8, ErrorMessage = "Password must be atleast 8 characters long")]
+    [StringLength(100, MinimumLength = 8, ErrorMessage = "Password must be at least 8 characters long")]
     [DataType(DataType.Password)]
     public string Password { get; set; } = "";
 
