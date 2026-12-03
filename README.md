@@ -4,6 +4,7 @@
 ![C#](https://img.shields.io/badge/C%23-239120?logo=c-sharp)
 ![Discord](https://img.shields.io/badge/Discord-%235865F2.svg?style=for-the-badge&logo=discord&logoColor=white)
 ![Steam](https://img.shields.io/badge/steam-%23000000.svg?style=for-the-badge&logo=steam&logoColor=white)
+![GitHub](https://badgen.net/badge/icon/github?icon=github&label)
 
 This repository serve's to create the official website for **Deep Current Studio**'s and their first game title: **Disaster Response Force**. The goal is to build a professional
     and robust product that will allow the studio to showcase their game portfolio while also providing updates to their fans and followers
