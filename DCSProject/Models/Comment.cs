@@ -48,7 +48,7 @@ public class Comment
     public required string UserId { get; set; }
 
     /// <summary>
-    /// User who wrote the commment
+    /// User who wrote the comment
     /// </summary>
     public ApplicationUser? User { get; set; }
 }
