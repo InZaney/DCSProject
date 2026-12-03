@@ -6,6 +6,8 @@
 ![Steam](https://img.shields.io/badge/steam-%23000000.svg?style=for-the-badge&logo=steam&logoColor=white)
 ![GitHub](https://badgen.net/badge/icon/github?icon=github&label)
 
+<img width="1900" height="842" alt="Screenshot 2026-12-03 103021" src="https://github.com/user-attachments/assets/016c53f1-19e3-4c1a-a7ad-957a2b4c67ad" />
+
 This repository serve's to create the official website for **Deep Current Studio**'s and their first game title: **Disaster Response Force**. The goal is to build a professional
     and robust product that will allow the studio to showcase their game portfolio while also providing updates to their fans and followers
 
@@ -130,8 +132,8 @@ DCSProject/
 ## Team
 - Anthony Brunner
   <a href="https://github.com/AnthonyBrunner">
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
-         width="20" height="20" />
+    <img src="https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white"
+         width="70" height="20" />
   </a>
   <a href="https://www.linkedin.com/in/anthony-b-2a9669197/">
     <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg"
@@ -140,6 +142,6 @@ DCSProject/
 
 - Zane Marcoe
   <a href="https://github.com/InZaney">
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
-         width="20" height="20" />
+    <img src="https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white"
+         width="70" height="20" />
   </a>
